@@ -57,4 +57,4 @@ coefficients = linear_regression(new_X, new_Y)
 plot_regression_line(new_X, new_Y, coefficients)
 ```
 
-使用chatGPT輔助生成，中間有使用過隨機生成XY，但後來發現回歸線不會隨著X軸的亂數進行移動後還是使用固定數執行。後來也有利用chatGPT解決，但還是決定上傳固定數版本。
+使用chatGPT輔助生成，中間有使用過隨機生成XY，但後來發現回歸線不會隨著X軸的亂數進行移動後還是使用固定數執行。後來也有利用chatGPT解決，但還是決定上傳固定數版本。(題目為給定xy)
