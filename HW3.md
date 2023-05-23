@@ -58,9 +58,29 @@ for solution in solutions:
     print()
 ```
 
+以下是別人解決的方法
+```py
+def conflict(state, nextX):    
+    nextY = len(state)
+    return any(abs(state[i] - nextX) in (0, nextY - i) for i in range(nextY))
+
+def queens(n, state=()):
+    if len(state) == n: 
+        return [()]
+    ans = []
+    for pos in range(n):
+        if not conflict(state, pos):
+            ans += [(pos,)+ result for result in queens(n, state + (pos,))]
+    return ans
+
+print(queens(8))
+```
+
 # 參考資料
 
 [iT邦幫忙](https://ithelp.ithome.com.tw/articles/10273768)
+
+[iT邦幫忙](https://ithelp.ithome.com.tw/articles/10220185)
 
 [wiki](https://zh.wikipedia.org/zh-tw/%E5%85%AB%E7%9A%87%E5%90%8E%E9%97%AE%E9%A2%98)
 
