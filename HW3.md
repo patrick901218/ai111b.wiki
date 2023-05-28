@@ -9,53 +9,57 @@
 
 # 程式
 ```py
-def is_safe(board, row, col):
-    # 檢查同一列是否有皇后
-    for i in range(row):
-        if board[i] == col:
-            return False
-    
-    # 檢查左上至右下的對角線是否有皇后
-    for i, j in zip(range(row, -1, -1), range(col, -1, -1)):
-        if board[i] == j:
-            return False
-    
-    # 檢查右上至左下的對角線是否有皇后
-    for i, j in zip(range(row, -1, -1), range(col, 8, 1)):
-        if board[i] == j:
-            return False
-    
-    return True
+def solve_n_queens(n):
+    board = [['.' for _ in range(n)] for _ in range(n)]
+    solutions = []
 
+    def is_valid(board, row, col):
+        for i in range(n):
+            if board[row][i] == 'Q':
+                return False
+            if board[i][col] == 'Q':
+                return False
 
-def solve_n_queens():
-    board = [-1] * 8  # 初始化棋盤，-1表示空格
-    solutions = []  # 存儲所有解
-    
-    def backtrack(row):
-        if row == 8:  # 找到一個解
-            solutions.append(board.copy())
-        else:
-            for col in range(8):
-                if is_safe(board, row, col):
-                    board[row] = col  # 放置皇后
-                    backtrack(row + 1)  # 遞歸處理下一行
-                    board[row] = -1  # 回溯，移除皇后
-    
-    backtrack(0)  # 從第一行開始回溯
+        i, j = row - 1, col - 1
+        while i >= 0 and j >= 0:
+            if board[i][j] == 'Q':
+                return False
+            i -= 1
+            j -= 1
+
+        i, j = row - 1, col + 1
+        while i >= 0 and j < n:
+            if board[i][j] == 'Q':
+                return False
+            i -= 1
+            j += 1
+
+        return True
+
+    def backtrack(board, row):
+        if row == n:
+            solutions.append([''.join(row) for row in board])
+            return
+
+        for col in range(n):
+            if is_valid(board, row, col):
+                board[row][col] = 'Q'
+                backtrack(board, row + 1)
+                board[row][col] = '.'
+
+    backtrack(board, 0)
+
     return solutions
 
-
-# 執行八皇后問題的解決方案
-solutions = solve_n_queens()
-
-# 輸出解決方案
-for solution in solutions:
-    for row in range(8):
-        col = solution[row]
-        position = f"{row+1}{chr(col+65)}"
-        print(position, end=" ")
+n = 8
+solutions = solve_n_queens(n)
+print(f"共有 {len(solutions)} 組解:")
+for i, solution in enumerate(solutions):
+    print(f"解 {i+1}:")
+    for row in solution:
+        print(row)
     print()
+
 ```
 
 以下是別人解決的方法
@@ -84,4 +88,12 @@ print(queens(8))
 
 [wiki](https://zh.wikipedia.org/zh-tw/%E5%85%AB%E7%9A%87%E5%90%8E%E9%97%AE%E9%A2%98)
 
-ChatGPT 幫我生成棋盤位置和提供基礎code。
+ChatGPT 幫我生成code。
+
+# 詢問過程
+
+![image](https://github.com/patrick901218/ai111b/assets/79677951/0f76d1de-7b12-4be2-80ff-e1b898cfda06)
+
+![image](https://github.com/patrick901218/ai111b/assets/79677951/5ee23771-c832-4536-8d8e-09417b7eb6df)
+
+![image](https://github.com/patrick901218/ai111b/assets/79677951/9dadc358-d121-4122-aea4-74bdfb70ca08)
