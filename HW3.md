@@ -98,3 +98,9 @@ ChatGPT 幫我生成code。
 ![image](https://github.com/patrick901218/ai111b/assets/79677951/5ee23771-c832-4536-8d8e-09417b7eb6df)
 
 ![image](https://github.com/patrick901218/ai111b/assets/79677951/9dadc358-d121-4122-aea4-74bdfb70ca08)
+
+# 執行結果
+
+> 如圖，跑了92種解
+
+![image](https://github.com/patrick901218/ai111b/assets/79677951/ea831c8f-8882-4df0-af39-7ddfc168efa5)
