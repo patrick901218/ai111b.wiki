@@ -84,4 +84,4 @@ print(queens(8))
 
 [wiki](https://zh.wikipedia.org/zh-tw/%E5%85%AB%E7%9A%87%E5%90%8E%E9%97%AE%E9%A2%98)
 
-ChatGPT 幫我生成棋盤位置。
+ChatGPT 幫我生成棋盤位置和提供基礎code。
