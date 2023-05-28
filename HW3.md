@@ -9,6 +9,7 @@
 
 # 程式
 ```py
+# Made From ChatGPT
 def solve_n_queens(n):
     board = [['.' for _ in range(n)] for _ in range(n)]
     solutions = []
