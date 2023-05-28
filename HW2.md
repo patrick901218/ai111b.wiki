@@ -99,3 +99,6 @@ print("最佳路徑:", path)
 ![image](https://github.com/patrick901218/ai111b/assets/79677951/0223b83d-a858-414b-9528-0338fa1afdb0)
 
 ![image](https://github.com/patrick901218/ai111b/assets/79677951/beeff8c0-775a-4fb5-a43a-5326c37d35b1)
+
+# 心得
+在做作業前有聽老師講解過，大概知道要怎麼做後使用chatGPT生成，但在將老師的程式碼執行後其實看不太懂，看了其他人交的作業後也不太能理解，直到自己生成程式碼後查看以及反覆詢問chatGPT才能理解。
