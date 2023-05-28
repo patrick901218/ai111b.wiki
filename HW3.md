@@ -21,7 +21,7 @@ def is_safe(board, row, col):
             return False
     
     # 檢查右上至左下的對角線是否有皇后
-    for i, j in zip(range(row, -1, -1), range(col, 8)):
+    for i, j in zip(range(row, -1, -1), range(col, 8, 1)):
         if board[i] == j:
             return False
     
